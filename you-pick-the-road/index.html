@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You Pick the Road</title>
+<meta name="claude:search" content="An interactive choose-your-own-adventure road trip book. The reader taps choices about setting, season, outing and food, page by page, until the story lands on a named trip with a day-by-day outline. The last screen builds a trip planner prompt to copy into any AI assistant. Looks like a photo-illustrated paperback gamebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Kalam&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, personal, a gift between two people.
+   IDEA: the printed gamebook itself; every screen is a numbered page you turn.
+   PICTURE: a real photo heads every page, the trip's own scene.
+   COLOUR and TYPE: paper ground, deep green ink, one colour per road; Crimson Text with Poppins labels, matching the print book.
+   LAYOUT: one centred page column, photo, title, story, choices as large turn-the-page buttons. */
+:root{color-scheme:light dark;--bg:light-dark(#efeae0,#151a17);--paper:light-dark(#fbf9f4,#1f2521);--ink:light-dark(#1f3a30,#ece6d8);--soft:light-dark(#5d6660,#a9b0a8);--rule:light-dark(#ddd6c6,#39413b);--road:#8a4a2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Crimson Text",Georgia,serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.label{font:600 12px/1.2 Poppins,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ph.full{aspect-ratio:4/5;object-position:center 60%}
+.seg.len button{display:flex;flex-direction:column;align-items:center;line-height:1.2}.seg.len small{font-size:.72em;opacity:.75;font-weight:400}
+.choice[data-len][aria-pressed="true"]{outline:2px solid currentColor;outline-offset:-2px}
+.choice.signed{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start}.choice.signed .sign{grid-row:1 / span 2;margin-top:3px}.choice.signed .go{grid-column:2}.kick .sign,.plan .sign,.carry .sign{vertical-align:-3px}.carry{display:flex;gap:8px;align-items:center}
+.ph.wide{aspect-ratio:5/2}ul.credits{font-size:12px;line-height:1.45;padding-left:18px;color:var(--muted,#666)}ul.credits a{color:inherit}.photo-wrap{position:relative}.credit{position:absolute;left:8px;bottom:8px;font:10px/1.3 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:3px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px max(4vw,12px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar b{font:700 19px/1 "Crimson Text",serif;margin-right:auto}
+.bar button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--rule);background:var(--paper);cursor:pointer;font:500 13px Poppins,sans-serif}
+.bar button:focus-visible,.choice:focus-visible,.btn:focus-visible,.seg button:focus-visible{outline:3px solid var(--road);outline-offset:2px}
+.pg{color:var(--soft);font:500 13px Poppins,sans-serif;white-space:nowrap}
+</style>
+<header class="bar"><b>You Pick the Road</b><span class="pg" id="pgno"></span><button id="meals" type="button">Meals</button><button id="back" type="button">Back</button><button id="restart" type="button">Start over</button></header>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:18px 14px 60px}
+.page{background:var(--paper);border-radius:14px;box-shadow:0 1px 0 var(--rule),0 18px 40px -28px rgba(0,0,0,.45);overflow:hidden;border-inline-start:8px solid var(--road);animation:turn .35s ease-out}
+@keyframes turn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ph{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--rule)}
+.in{padding:22px clamp(18px,5vw,34px) 28px}
+.kick{color:var(--road);margin:0 0 6px}
+h1{font:700 clamp(32px,7vw,44px)/1.05 "Crimson Text",serif;margin:0 0 10px;text-wrap:balance}
+h2{font:700 26px/1.1 "Crimson Text",serif;margin:26px 0 10px}
+p{margin:0 0 12px}
+.lede{font-size:19px}
+.choice{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:16px 2px;cursor:pointer;min-height:44px}
+.choice:hover .ct{color:var(--road)}
+.ct{display:block;font:600 20px/1.25 "Crimson Text",serif}
+.cr{display:block;font-style:italic;color:var(--soft);font-size:15px;margin-top:2px}
+.go{display:block;margin-top:6px;color:var(--road)}
+.foot{display:flex;justify-content:space-between;color:var(--soft);padding-top:14px;border-top:1px solid var(--rule);margin-top:10px}
+</style>
+<main id="app" aria-live="polite"><p>Loading the book&hellip;</p></main>
+
+<style>
+.cover{position:relative;border-radius:14px;overflow:hidden;background:#16241e;color:#f4efe4;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end}
+.cover>img{position:absolute;inset:0;width:100%;height:68%;object-fit:cover}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,#16241e 68%)}
+.cover .in{position:relative;z-index:1}
+.cover h1{font-size:clamp(48px,12vw,68px);color:#f4efe4}
+.cover .kick{color:#e2b48f}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:24px;border:0;background:var(--road);color:#fff;font:600 14px Poppins,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.opener{background:var(--road);color:#fff;border-radius:14px;padding:clamp(300px,82vw,370px) clamp(22px,6vw,44px) clamp(28px,6vw,44px);min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.opener svg{position:absolute;top:24px;left:0;width:100%;height:190px;opacity:.55}
+.opener h1{color:#fff;font-size:clamp(42px,10vw,60px)}
+.opener .btn{background:#fff;color:var(--road);align-self:flex-start;margin-top:10px}
+ol.how{padding-left:1.2em}ol.how li{margin-bottom:8px}
+</style>
+
+<style>
+@font-face{font-family:Kalam;src:url("fonts/Kalam-Regular.ttf") format("truetype");font-display:swap}
+.tag{font-style:italic;font-size:19px}
+.outline{margin:6px 0 0;display:grid;gap:12px}
+.snaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0 20px}.polaroid{margin:0;background:#fdfcf8;padding:7px 7px 0;box-shadow:0 8px 18px -8px rgba(0,0,0,.5);transform:rotate(var(--r,-4deg))}.polaroid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.polaroid figcaption{font:400 clamp(12px,2.6vw,16px)/1.2 Kalam,cursive;color:#2a3a5a;text-align:center;padding:5px 2px 7px}.snaps .polaroid{padding:9px 9px 0}
+.photo-wrap{position:relative}.photo-wrap .polaroid{position:absolute;right:12px;bottom:-34px;width:clamp(96px,26%,150px);z-index:2}.after-snap{padding-top:40px}
+.photo-wrap.tucked .polaroid{bottom:12px;width:clamp(84px,22%,130px)}
+.cover .polaroid{position:absolute;right:18px;top:44%;width:clamp(110px,30%,170px);z-index:2;--r:6deg}
+.opener .rig{position:absolute;left:50%;transform:translateX(-50%);top:70px;width:min(46%,230px)}.opener .rig .polaroid{width:100%}
+.day{display:grid;grid-template-columns:7.5em 1fr;gap:12px;align-items:baseline}
+.day .label{color:var(--road)}
+.day small{display:block;font:600 17px "Crimson Text",serif;color:var(--ink);text-transform:none;letter-spacing:0}
+.route{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.route span{background:color-mix(in srgb,var(--road) 12%,var(--paper));border-radius:14px;padding:4px 10px;font-size:15px}
+.plan{margin-top:26px;padding:20px clamp(14px,4vw,22px);border-radius:12px;background:color-mix(in srgb,var(--road) 8%,var(--paper));border:1px solid var(--rule)}
+.plan h2{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.seg button{min-height:44px;min-width:58px;border-radius:22px;border:1px solid var(--rule);background:var(--paper);cursor:pointer;font:600 15px Poppins,sans-serif}
+.seg button[aria-pressed=true]{background:var(--road);color:#fff;border-color:var(--road)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.fields label{display:grid;gap:4px}
+.fields.redeem{grid-template-columns:1fr}
+.seg.wrap{display:flex;flex-wrap:wrap;gap:8px}.seg.wrap button{min-width:0;padding:8px 14px;text-align:left}.seg.wrap button small{display:block;font:500 11px Poppins,sans-serif;opacity:.7}
+.groc{columns:2;padding-left:18px;margin:6px 0}.groc li{break-inside:avoid;margin:2px 0}.flipbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 6px}
+.page h2{font:700 20px/1.2 'Crimson Text',serif;margin:22px 0 8px}
+.fields.journal{grid-template-columns:repeat(2,minmax(0,1fr))}.fields .wide{grid-column:1/-1}.fields textarea{min-height:140px}
+@media(max-width:600px){.fields.journal{grid-template-columns:1fr}}
+.logrow{border-top:1px solid var(--rule);padding-bottom:12px}.logrow .choice{border-top:0}
+.jphotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 12px}.jp{margin:0}.jp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}.jp .btn{margin-top:6px;min-height:40px;width:100%}
+.addphoto{cursor:pointer}.fields input{font-size:16px;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--paper)}
+@media(max-width:600px){.fields{grid-template-columns:1fr}.day{grid-template-columns:1fr;gap:2px}}
+textarea{width:100%;min-height:300px;font:15px/1.5 "Crimson Text",serif;padding:12px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.note{color:var(--soft);font-size:15px;margin-top:8px;min-height:1.4em}
+.flip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 4px;padding-top:14px;border-top:1px solid var(--rule)}
+.flipnote{color:var(--soft);font-size:15px}
+.coin{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e8d9b0;border:2px solid #a8874a;color:#7a5a24;font:700 12px Poppins,sans-serif}
+.spin .coin,.coinface.spin{animation:flip .9s ease}
+@keyframes flip{0%{transform:rotateY(0)}100%{transform:rotateY(1440deg)}}
+.surprise{margin-top:12px}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin:0 0 12px;font:500 12px Poppins,sans-serif;color:var(--soft)}
+.crumbs span{background:color-mix(in srgb,var(--road) 10%,var(--paper));border-radius:12px;padding:3px 9px}.crumbs i{font-style:normal;opacity:.6}
+.seg.wild .flipw{display:inline-flex;align-items:center;gap:6px;padding:0 14px}
+.letter{font:400 clamp(18px,4.4vw,21px)/1.55 Kalam,cursive;color:#2a3a5a;background:#fdfbf5;border:1px solid var(--rule);border-radius:6px;padding:18px clamp(16px,4vw,28px);transform:rotate(-.6deg);margin:6px 0 26px}
+.letter p{margin:0 0 .7em}
+.letterimg{display:block;width:100%;background:#fdfbf5;border:1px solid var(--rule);border-radius:6px;padding:clamp(10px,3vw,20px);transform:rotate(-.6deg);margin:6px 0 14px}
+.typed{margin:0 0 22px}.typed summary{cursor:pointer;font:600 14px Poppins,sans-serif;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.in > .polaroid{width:clamp(130px,40%,200px);margin:0 0 22px auto}
+.bigcoin{display:flex;align-items:center;gap:18px;margin:18px 0 8px}
+.coinface{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e6bf,#d9c189 70%);border:4px solid #a8874a;box-shadow:inset 0 0 0 8px rgba(168,135,74,.25),0 8px 16px -8px rgba(0,0,0,.5);color:#7a5a24;font:700 46px Poppins,sans-serif;cursor:pointer}
+.voucher{background:#16241e;color:#f4efe4;border-radius:12px;padding:28px clamp(20px,5vw,34px);outline:2px dashed #8a4a2e;outline-offset:8px;margin:12px 0 22px}
+.voucher h1{color:#f4efe4}.voucher .label{color:#e2b48f}.voucher .hand{font:400 22px Kalam,cursive;margin-top:16px}
+</style>
+
+<script>
+{
+const app = document.getElementById('app');
+let S = null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try { return localStorage.getItem('ypr.' + k) || ''; } catch(e) { return ''; } }, set(k, v){ try { localStorage.setItem('ypr.' + k, v); } catch(e) {} } };
+const art = kind => {
+  const L = 'stroke="#fff" stroke-width="2" fill="none"';
+  if (kind === 'beach' || kind === 'coast') return `<svg viewBox="0 0 400 200" preserveAspectRatio="none"><circle cx="300" cy="70" r="28" ${L}/>${[0,1,2,3].map(r => `<path ${L} d="M0 ${140+r*14} q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>`).join('')}</svg>`;
+  if (kind === 'woods') return `<svg viewBox="0 0 400 200" preserveAspectRatio="none">${Array.from({length:13},(_, i) => { const x = 15 + i * 30, h = 70 + (i * 37 % 60); return `<path ${L} d="M${x-18} 190 L${x} ${190-h} L${x+18} 190 Z"/>`; }).join('')}<circle cx="320" cy="50" r="24" ${L}/></svg>`;
+  if (kind === 'mountains') return `<svg viewBox="0 0 400 200" preserveAspectRatio="none"><path ${L} d="M0 180 L90 70 L150 130 L230 30 L320 120 L400 80"/><path ${L} d="M0 195 L120 140 L210 170 L310 130 L400 160"/><circle cx="330" cy="45" r="20" ${L}/></svg>`;
+  return `<svg viewBox="0 0 400 200" preserveAspectRatio="none">${[[10,40,90],[55,30,130],[90,45,70],[140,35,150],[180,50,100],[235,30,120],[270,45,80],[320,35,140],[360,35,95]].map(([x,w,h]) => `<rect ${L} x="${x}" y="${195-h}" width="${w}" height="${h}"/>`).join('')}</svg>`;
+};
+const snap = (k, r) => S.captions[k] ? `<figure class="polaroid" style="--r:${r}deg"><img src="img/snap_${esc(k)}.jpg" alt=""><figcaption>${esc(S.captions[k])}</figcaption></figure>` : '';
+const SIGN_WORD = { sun: 'A day trip', moon: 'A long weekend', lantern: 'A week', compass: 'Multiple weeks' };
+const signSvg = (k, size = 22) => {
+  const a = `width="${size}" height="${size}" viewBox="-12 -12 24 24" aria-hidden="true" class="sign" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"`;
+  if (k === 'sun') return `<svg ${a}><circle r="4.6" stroke="none"/>${[0,1,2,3,4,5,6,7].map(i => { const t = i * Math.PI / 4; return `<line x1="${(Math.cos(t)*7).toFixed(2)}" y1="${(Math.sin(t)*7).toFixed(2)}" x2="${(Math.cos(t)*10.4).toFixed(2)}" y2="${(Math.sin(t)*10.4).toFixed(2)}"/>`; }).join('')}</svg>`;
+  if (k === 'moon') return `<svg ${a}><path stroke="none" d="M4.5 -8.2A9 9 0 1 0 8.6 4.4A7.2 7.2 0 0 1 4.5 -8.2Z"/></svg>`;
+  if (k === 'lantern') return `<svg ${a} fill="none"><rect x="-5" y="-6" width="10" height="12" rx="2"/><line x1="-6.6" y1="-6" x2="6.6" y2="-6"/><line x1="-6.6" y1="6" x2="6.6" y2="6"/><path d="M-3 -6A3 3.6 0 0 1 3 -6"/><ellipse cx="0" cy="1" rx="1.8" ry="2.8" fill="currentColor" stroke="none"/></svg>`;
+  if (k === 'compass') return `<svg ${a} fill="none"><circle r="9.6"/><path fill="currentColor" stroke="none" d="M0 -7.6L2.2 0L0 7.6L-2.2 0Z"/></svg>`;
+  return '';
+};
+const roadVar = p => p.color ? `style="--road:${esc(p.color)}"` : '';
+const foot = p => `<div class="foot label"><span>${esc(p.trackLabel || 'You pick the road')}</span><span>${p.page}</span></div>`;
+
+function promptText(p, st){
+  const f = p.fields, van = f.vehicle.startsWith('our B-190'), wc = st.wild || '';
+  const TLx = S.tripLengths.find(t => t.key === p.length), day = p.length === 'day';
+  const head = `Plan a road trip for ${S.travelers}, leaving from ${S.home}. We picked a trip called "${p.name}."\n\n` +
+    `Trip length: ${TLx ? TLx.rule : 'flexible, keep the drive reasonable each way'}\n` +
+    `Vehicle: ${f.vehicle}\nSetting: ${f.setting}\nWhere we stay: ${f.stay}\nSeason and weather: ${f.season}\nThe main event: ${f.outing}\nFood: ${f.food}\n` +
+    (wc ? `Wild card (coin flip): ${wc}\n` : '') +
+    `Dates or travel window: ${st.dates || 'flexible, please suggest the best window'}\n\n`;
+  const plan = day ? 'Then build a plan for the day with the main event, a bad-weather backup, meals that match our food choice, drive times, links, and an estimated budget for two. '
+    : 'Then build a day-by-day itinerary with ' + (van ? 'specific campgrounds or RV parks that fit a Class B camper van (with hookups, nightly rates, and reservation links)' : 'a specific place to stay') + ', the main event, a bad-weather backup, meals that match our food choice, drive times, links, and an estimated budget for two. ';
+  return head + 'Suggest three real destinations that fit, recommend the best match, and tell us what we would give up with the others. Keep every drive within our trip length. If our setting is out of reach in that drive, suggest the closest match that fits and tell us what is different. ' + plan + 'Check current prices, hours, and seasonal availability. ' + (wc ? 'Work the wild card into one of the days. ' : '') + 'If any of our choices conflict, explain the trade-off before changing anything.';
+}
+const journal = n => { try { return JSON.parse(store.get('journal.' + n) || '{}'); } catch (e) { return {}; } };
+function logTrip(p){ let L = []; try { L = JSON.parse(store.get('log') || '[]'); } catch (e) {}
+  if (L.some(x => x.page === p.page)) return false;
+  const d = new Date(); L.unshift({ page: p.page, name: p.name, label: p.trackLabel, date: `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}` }); store.set('log', JSON.stringify(L)); return true; }
+function shrink(file){ return new Promise((res, rej) => { const img = new Image(); const u = URL.createObjectURL(file);
+  img.onload = () => { const s = Math.min(1, 1000 / Math.max(img.width, img.height)); const cv = document.createElement('canvas'); cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); res(cv.toDataURL('image/jpeg', 0.72)); };
+  img.onerror = rej; img.src = u; }); }
+function wireJournal(p){
+  const note = document.getElementById('jnote');
+  const save = J => { try { localStorage.setItem('ypr.journal.' + p.page, JSON.stringify(J)); logTrip(p); return true; } catch (e) { note.textContent = 'This device is out of room. Remove a photo and try again.'; return false; } };
+  app.querySelectorAll('[data-j]').forEach(i => i.addEventListener('input', () => { const J = journal(p.page); J[i.dataset.j] = i.value; save(J); }));
+  document.getElementById('jfile').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; note.textContent = 'Adding the photo...';
+    try { const url = await shrink(f); const k = 'jphoto.' + p.page + '.' + Date.now(); localStorage.setItem('ypr.' + k, url);
+      const J = journal(p.page); J.photos = (J.photos || []).concat(k); if (save(J)) show(); }
+    catch (err) { note.textContent = 'That photo could not be added. This device may be out of room.'; } });
+  app.querySelectorAll('[data-jdel]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.jdel; try { localStorage.removeItem('ypr.' + k); } catch (e) {}
+    const J = journal(p.page); J.photos = (J.photos || []).filter(x => x !== k); save(J); show(); }));
+}
+const coinBtn = (h, t) => `<div class="flip"><button class="btn ghost" type="button" data-flip="${h},${t}"><span class="coin" aria-hidden="true">H</span> Can't decide? Flip the coin</button><span class="flipnote" aria-live="polite">Heads: page ${h} · Tails: page ${t}</span></div>`;
+const trailOf = n => { let T = []; try { T = JSON.parse(sessionStorage.getItem('ypr.trail') || '[]'); } catch (e) {} return T.filter(x => x.to <= n); };
+const crumbs = p => { const T = trailOf(p.page); return T.length ? `<nav class="crumbs" aria-label="Your choices so far">${T.map(x => `<span>${esc(x.c)}</span>`).join('<i>›</i>')}</nav>` : ''; };
+const short = r => { const v = (r || '').split(': ').slice(1).join(': ').split(';')[0].split(' | ')[0]; return v.length > 34 ? v.slice(0, 32).trim() + '…' : v; };
+const views = {
+  cover: p => `<section class="cover"><img src="img/cover.jpg" alt="The road toward the Tetons from the hood of the Jeep">${snap('cover', 6)}<div class="in"><p class="kick label">A road trip gift for Cathy</p><h1>You pick the road.</h1><p class="lede">A choose-your-own-adventure book for our next adventure.</p><button class="btn" data-go="${p.next}">Open the book</button></div></section>`,
+  intro: p => `<article class="page introp"><img class="ph full" src="img/intro.jpg" alt="John and Cathy on a hilltop above the sea"><div class="in"><p class="kick label">Wherever we end up</p><h1>Now, grab the keys.</h1><button class="choice" data-go="${p.next}"><span class="ct">Grab the keys</span><span class="go label">Turn to page ${p.next}</span></button>${foot(p)}</div></article>`,
+  howto: p => `<article class="page"><img class="ph" src="img/howto.jpg" alt="An autumn road seen through a windshield"><div class="in"><p class="kick label">How to play</p><h1>Every choice is a new road.</h1><ol class="how"><li>First, pick how long the trip is. Each answer gives you a sign to carry: the sun, the moon, the lantern, or the compass. Then pick which keys to grab, the B-190 or the Jeep.</li><li>Pick a road. Its first page asks for your sign and sends you down the road that fits the time you have.</li><li>Read each page and tap the choice that sounds most like you. Torn between two? Flip the coin. Each choice leads somewhere different, and every road has more than one ending.</li><li>When your trip gets its name, you'll see the whole journey, flip for a wild card, and tap Copy to paste a ready-made planner prompt into ChatGPT, Claude, or any AI tool.</li><li>Want a different trip? Tap Start over anytime.</li></ol><button class="choice" data-go="${p.next}"><span class="ct">Make the first choice</span><span class="go label">Turn to page ${p.next}</span></button>${foot(p)}</div></article>`,
+  opener: p => `<section class="opener" ${roadVar(p)}>${art(p.track)}<div class="rig">${snap(p.snap, -3)}</div><p class="label" style="position:relative">${esc(p.kicker)} · Page ${p.page}</p><h1 style="position:relative">${esc(p.title)}</h1><p class="lede" style="position:relative">${esc(p.body)}</p><button class="btn" data-go="${p.next}">Start down this road</button></section>`,
+  decision: p => `<article class="page" ${roadVar(p)}><div class="photo-wrap${p.snap ? ' tucked' : ''}"><img class="ph" src="img/${esc(p.imgfile)}.jpg" alt="">${p.snap ? snap(p.snap, -4) : ''}</div><div class="in">${crumbs(p)}<p class="kick label">${esc(p.trackLabel ? p.trackLabel + ' · ' : '')}${esc(p.kicker)}</p><h1>${esc(p.title)}</h1><p class="lede">${esc(p.body)}</p>${p.signPick && store.get('length') ? `<p class="note carry">${signSvg(S.tripLengths.find(t => t.key === store.get('length')) ? ({day:'sun',weekend:'moon',week:'lantern',weeks:'compass'})[store.get('length')] : '', 18)} You're carrying ${esc(({day:'the sun',weekend:'the moon',week:'the lantern',weeks:'the compass'})[store.get('length')])}.</p>` : ''}${p.choices.map(c => `<button class="choice${c.sign ? ' signed' : ''}" data-go="${c.next}" data-crumb="${esc(short(c.record))}"${c.length ? ` data-len="${c.length}" aria-pressed="${store.get('length') === c.length}"` : ''}>${c.sign ? signSvg(c.sign) : ''}<span class="ct">${esc(c.text)}</span><span class="go label">Turn to page ${c.next}</span></button>`).join('')}${p.choices.length === 2 ? coinBtn(p.choices[0].next, p.choices[1].next) : ''}${p.page === S.startPage ? '<button class="btn ghost surprise" type="button" data-surprise="1">Surprise me: let the book pick a trip</button>' : ''}${foot(p)}</div></article>`,
+  ending: p => {
+    const st = { length: store.get('length'), dates: store.get('dates') };
+    const w = store.get('wild.' + p.page);
+    return `<article class="page" ${roadVar(p)}><div class="photo-wrap"><img class="ph${p.imgfile.startsWith('trip_') ? ' wide' : ''}" src="img/${esc(p.imgfile)}.jpg" alt="">${snap(p.snap, -5)}</div><div class="in after-snap">${crumbs(p)}
+      <p class="kick label">${signSvg(p.sign, 15)} ${esc(SIGN_WORD[p.sign])} · Your trip has a name · ${esc(p.trackLabel)}</p><h1>${esc(p.name)}</h1><p class="tag">${esc(p.synopsis)}</p>
+      <h2>The journey</h2><div class="outline">${p.outline.map(([d, t, x]) => `<div class="day"><span class="label">${esc(d)}<small>${esc(t)}</small></span><span>${esc(x)}</span></div>`).join('')}</div>
+      <h2>Your route</h2><div class="route">${p.route.map(r => `<span>${esc(r)}</span>`).join('')}</div>
+      <section class="plan" id="plan"><p class="kick label">Plan it for real · page ${p.page + 1}</p><h2>Your trip planner prompt</h2>
+        <p>${signSvg(p.sign, 16)} ${esc(SIGN_WORD[p.sign])}: the prompt already knows how far we can go.</p>
+        <p>Then flip the coin for a wild card. It adds a bonus stop to the prompt.</p>
+        <div class="seg wild" role="group" aria-label="Wild card">${[['h', 'Heads', p.fields.wild[0]], ['t', 'Tails', p.fields.wild[1]], ['', 'No wild card', '']].map(([k, l, x]) => `<button type="button" data-wild="${k}" aria-pressed="${w === k}" title="${esc(x)}">${l}</button>`).join('')}<button type="button" class="flipw" data-wildflip="1"><span class="coin" aria-hidden="true">H</span> Flip</button></div>
+        <p class="note" id="wildnote">${w ? esc((w === 'h' ? 'Heads: ' : 'Tails: ') + p.fields.wild[w === 'h' ? 0 : 1]) : 'Heads: ' + esc(p.fields.wild[0]) + '. Tails: ' + esc(p.fields.wild[1]) + '.'}</p>
+        <div class="fields"><label><span class="label">Dates</span><input id="f-dates" placeholder="Flexible" value="${esc(st.dates)}"></label></div>
+        <label class="label" for="prompt">The prompt</label><textarea id="prompt" readonly></textarea>
+        <div class="acts"><button class="btn" id="copy" type="button">Copy prompt</button><a class="btn ghost" id="gpt" href="#" target="_blank" rel="noopener">Open in ChatGPT</a><a class="btn ghost" id="cld" href="#" target="_blank" rel="noopener">Open in Claude</a></div>
+        <p class="note" id="note"></p></section>
+      <div class="acts"><button class="btn ghost" id="savelog" type="button">Add to our road log</button><button class="btn ghost" type="button" data-journal="${p.page}">Trip journal</button><button class="btn ghost" data-go="${S.logPage}">See our road log</button><button class="btn ghost" data-go="${S.startPage}">Play again</button></div>${foot(p)}</div></article>`;
+  },
+  letter: p => `<article class="page"><div class="in"><p class="kick label">Before you start</p><img class="letterimg" src="img/letter.png" alt="A handwritten letter from John to Cathy"><details class="typed"><summary>Read it typed</summary><div class="letter">${S.letter.map(x => x ? `<p>${esc(x)}</p>` : '').join('')}</div></details>${snap('cover', 4)}<button class="choice" data-go="${p.next}"><span class="ct">Turn the page</span><span class="go label">Turn to page ${p.next}</span></button>${foot(p)}</div></article>`,
+  coin: p => `<article class="page"><div class="in"><p class="kick label">The lucky coin</p><h1>When in doubt, let fate choose.</h1><p class="lede">Flip the coin.</p><p class="lede">The real coin rides along with the printed book. This one lives in your phone.</p><div class="bigcoin" aria-live="polite"><button type="button" class="coinface" data-coinflip="1" aria-label="Flip the coin">H</button><span id="coinres">Tap the coin to flip it.</span></div><h2>Torn between two roads?</h2><p>Flip it. Heads takes the first choice, tails takes the second. Every two-choice page has a flip button.</p><h2>The wild card</h2><p>At the end of every trip, flip once more. The coin adds a bonus stop, and it goes straight into your planner prompt.</p><h2>House rule</h2><p>No take-backs. Okay, one take-back per trip.</p><button class="choice" data-go="${p.next}"><span class="ct">Make the first choice</span><span class="go label">Turn to page ${p.next}</span></button>${foot(p)}</div></article>`,
+  voucher: p => `<article class="page"><div class="in"><div class="voucher"><p class="label">One road trip, anywhere this book takes us</p><h1>Good for one road trip.</h1><p>Pick a trip, flip the coin, and hand this to John. He grabs the keys. Fill in the back after the trip.</p><p class="hand">For Cathy, from John</p></div><p class="note">No expiration date. Redeemable more than once if you ask nicely.</p>${foot(p)}</div></article>`,
+  voucherback: p => `<article class="page"><div class="in"><p class="kick label">The back of the voucher</p><h1>Redeemed.</h1><p class="lede">Fill this in after the trip. It saves on this device.</p><div class="fields redeem">${[['trip', 'The trip we took'], ['dates', 'Dates'], ['slept', 'Where we slept'], ['meal', 'Best meal'], ['moment', 'Best moment'], ['next', 'Next time']].map(([k, l]) => `<label><span class="label">${l}</span><input data-redeem="${k}" value="${esc(store.get('redeem.' + k))}"></label>`).join('')}</div>${foot(p)}</div></article>`,
+  stamps: p => `<article class="page"><div class="in"><p class="kick label">Stamps from the road</p><h1>${p.first ? 'Ink it here.' : 'More stamps.'}</h1><p class="lede">The stamp pages live in the printed book. Visitor centers, park offices, lighthouses, and little shops keep a stamp behind the counter. Ask for it and press it in.</p><p>Got a new one? Snap a photo of it and add it to that trip's journal.</p><button class="choice" data-go="${S.logPage}"><span class="ct">Our road log and trip journals</span><span class="go label">Turn to page ${S.logPage}</span></button>${foot(p)}</div></article>`,
+  journal: p => { const J = journal(p.page);
+    const F = [['when', 'When we went', 'Dates'], ['where', 'Where we went', 'The real place'], ['stay', 'Where we stayed', 'Campground, cabin, or hotel'], ['meal', 'Best meal', ''], ['moment', 'Best moment', '']];
+    return `<article class="page" ${roadVar(p)}><div class="in"><p class="kick label">Trip journal · ${esc(p.trackLabel)}</p><h1>${esc(p.name)}</h1><p class="lede">Write it down while it's fresh. Everything here saves on this device as you type.</p>
+      <div class="fields journal">${F.map(([k, l, ph]) => `<label><span class="label">${l}</span><input data-j="${k}" placeholder="${ph}" value="${esc(J[k] || '')}"></label>`).join('')}<label class="wide"><span class="label">Notes</span><textarea data-j="notes" rows="6">${esc(J.notes || '')}</textarea></label></div>
+      <h2>Photos and stamps</h2><div class="jphotos">${(J.photos || []).map(k => `<figure class="jp"><img src="${store.get(k)}" alt="Trip photo"><button type="button" class="btn ghost" data-jdel="${k}">Remove</button></figure>`).join('')}</div>
+      <label class="btn ghost addphoto">Add a photo<input type="file" accept="image/*" id="jfile" hidden></label><p class="note" id="jnote"></p>
+      <div class="acts"><button class="btn ghost" data-go="${p.page}">Back to the trip</button><button class="btn ghost" data-go="${S.logPage}">Our road log</button></div>${foot(p)}</div></article>`; },
+  meal: p => { const D = S.meals, st = mealState(), out = st.where === 'out';
+    const seg = (key, opts, multi) => `<div class="seg wrap" role="group">${opts.map(o => { const v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o;
+      const on = multi ? (st[key] || []).includes(v) : st[key] === v; return `<button type="button" data-mk="${key}" data-mv="${esc(v)}" data-multi="${multi ? 1 : ''}" aria-pressed="${on}">${esc(l)}</button>`; }).join('')}</div>`;
+    const ideas = out ? '' : (D.cook[st.meal || 'Dinner'] || []).concat(D.cook.Treats).map(([n, e]) => `<button type="button" data-mk="ideas" data-mv="${esc(n)}" data-multi="1" aria-pressed="${(st.ideas || []).includes(n)}">${esc(n)} <small>${esc(e)}</small></button>`).join('');
+    return `<article class="page" style="--road:#9a5b2e"><div class="in"><p class="kick label">The meal picker</p><h1>Hungry? Let's pick.</h1><p class="lede">Use it any day of any trip. Tap your answers and it builds a prompt to paste into ChatGPT, Claude, or any AI tool.</p>
+      <h2>Which meal?</h2>${seg('meal', D.meals)}
+      <h2>Where are we eating?</h2>${seg('where', D.where)}
+      ${out ? `<h2>How fancy?</h2>${seg('fancy', D.fancy.map(f => f[0]))}<h2>How much, for two?</h2>${seg('budget', D.budget)}
+      <h2>Style of place</h2><p class="note">Pick as many as you like.</p>${seg('styles', D.styles, 1)}
+      <h2>What sounds good?</h2>${seg('foods', D.foods, 1)}
+      <h2>Nice to have</h2>${seg('extras', D.extras, 1)}
+      <div class="fields"><label><span class="label">Where are we?</span><input id="m-where" placeholder="Town, campground, or zip" value="${esc(st.place || '')}"></label><label><span class="label">What time?</span><input id="m-when" placeholder="Like 7:30 tonight" value="${esc(st.when || '')}"></label></div>`
+      : `<h2>How much effort?</h2>${seg('effort', D.effort.map(e => [e[0], e[0] + ' (' + e[1] + ')']))}<h2>What sounds good?</h2><p class="note">Pick a few. Their ingredients go on the grocery list below.</p><div class="seg wrap ideas" role="group">${ideas}</div>
+      <h2>Grocery list</h2><ul class="groc" id="groc"></ul><p class="note">Staples to check: ${esc(D.staples.join(', '))}.</p>`}
+      <div class="flipbox"><button class="btn ghost" type="button" id="mflip"><span class="coin" aria-hidden="true">H</span> Can't decide? Let fate choose</button><span class="note" id="mflipnote" aria-live="polite"></span></div>
+      <h2>Your prompt</h2><textarea id="mprompt" readonly></textarea>
+      <div class="acts"><button class="btn" id="mcopy" type="button">Copy prompt</button>${out ? '' : '<button class="btn ghost" id="gcopy" type="button">Copy grocery list</button>'}<a class="btn ghost" id="mgpt" href="#" target="_blank" rel="noopener">Open in ChatGPT</a><a class="btn ghost" id="mcld" href="#" target="_blank" rel="noopener">Open in Claude</a></div><p class="note" id="mnote"></p>
+      ${foot(p)}</div></article>`; },
+  photos: p => `<article class="page"><div class="in"><p class="kick label">Our road so far</p><h1>Where we've been.</h1><div class="snaps">${S.where.map((k, i) => snap(k, [-4, 3, 2.5, -3][i % 4])).join('')}</div><p class="lede">Every trip in this book starts with one we've already taken. Here's to the next one.</p><button class="choice" data-go="${p.page + 1}"><span class="ct">Our road log</span><span class="go label">Turn to page ${p.page + 1}</span></button>${foot(p)}</div></article>`,
+  log: p => { let L = []; try { L = JSON.parse(store.get('log') || '[]'); } catch (e) {}
+    return `<article class="page"><div class="in"><p class="kick label">Trips we've taken</p><h1>Our road log</h1><p class="lede">Trips you add from an ending page are saved here on this device. Each one has a trip journal for notes and photos.</p>${L.length ? L.map(x => `<div class="logrow"><button class="choice" data-go="${x.page}"><span class="ct">${esc(x.name)}</span><span class="cr">${esc(x.label)} · saved ${esc(x.date)}</span><span class="go label">Open page ${x.page}</span></button><button class="btn ghost" type="button" data-journal="${x.page}">${store.get('journal.' + x.page) ? 'Open our journal' : 'Start a journal'}</button></div>`).join('') : '<p class="note">No trips saved yet. Finish a playthrough and tap Add to our road log.</p>'}<button class="choice" data-go="${S.startPage}"><span class="ct">Play again</span><span class="go label">Turn to page ${S.startPage}</span></button>${foot(p)}</div></article>`; },
+  back: p => `<article class="page"><img class="ph" src="img/closing.jpg" alt="John and Cathy on a cliff above the ocean"><div class="in"><p class="kick label">The end of the book</p><h1>Pack the car.</h1><p class="lede">Every road in here leads somewhere good. Pick one, or play again and find another.</p><button class="choice" data-go="${S.startPage}"><span class="ct">Play again</span><span class="go label">Turn to page ${S.startPage}</span></button><details class="note"><summary>Photo credits</summary><p>Trip photos by Wikimedia Commons and Unsplash photographers. Commons photos are used under the Creative Commons license named with each one (creativecommons.org/licenses).</p><ul class="credits">${(S.photoCredits || []).map(([t, c, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>: ${esc(c.replace(/^Photo: /, ''))}</li>`).join('')}</ul></details>${foot(p)}</div></article>`,
+};
+
+function mealState(){ try { return Object.assign({ meal: 'Dinner', where: 'out' }, JSON.parse(store.get('meal') || '{}')); } catch (e) { return { meal: 'Dinner', where: 'out' }; } }
+function mealPrompt(st){
+  const B = '________', D = S.meals, out = st.where === 'out', meal = (st.meal || 'dinner').toLowerCase();
+  if (out) {
+    const list = a => (a && a.length) ? a.join(', ') : B;
+    return `We're John and Cathy, two adults on a road trip near ${st.place || B}. Help us pick a place for ${meal}${st.when ? ' around ' + st.when : ''}.\n\n` +
+      `Style of place: ${list(st.styles)}\nWhat sounds good: ${list(st.foods)}\nHow fancy: ${st.fancy || B}\nBudget: ${st.budget || B}\n` + ((st.extras || []).length ? `Nice to have: ${st.extras.join(', ')}.\n` : '') +
+      `\nSuggest three real places nearby that are open then, with the drive time, price range, what to order, and a link to the menu or reviews. Tell us which one you'd pick and why.`;
+  }
+  const kitchen = { van: 'our B-190, a Class B camper van with a small kitchen', cabin: 'a cabin or rental kitchen', fire: 'a campfire or grill at our campsite' }[st.where] || 'a small kitchen';
+  const eff = D.effort.find(e => e[0] === st.effort); const ideas = (st.ideas || []).join(', ');
+  return `We're John and Cathy, cooking ${meal} for two in ${kitchen}. We want something that takes ${eff ? eff[1] : 'not too long'}.\n` + (ideas ? `We're thinking about: ${ideas}.\n` : '') +
+    `\nGive us three easy ideas with short step-by-step directions that work with a small kitchen. Then make one grocery list grouped by store section, with amounts for two, and mark the staples we may already have.`;
+}
+function groceries(st){ const all = Object.values(S.meals.cook).flat(), set = [];
+  for (const n of st.ideas || []) { const it = all.find(x => x[0] === n); if (it) for (const g of it[2]) if (!set.includes(g)) set.push(g); } return set; }
+function wireMeal(){
+  const save = st => { store.set('meal', JSON.stringify(st)); };
+  const refresh = () => { const st = mealState(), t = mealPrompt(st), ta = document.getElementById('mprompt'); ta.value = t; const q = encodeURIComponent(t);
+    document.getElementById('mgpt').href = 'https://chatgpt.com/?q=' + q; document.getElementById('mcld').href = 'https://claude.ai/new?q=' + q;
+    const g = document.getElementById('groc'); if (g) { const L = groceries(st); g.innerHTML = L.length ? L.map(x => `<li>${esc(x)}</li>`).join('') : '<li class="note">Pick a meal idea above to start the list.</li>'; } };
+  app.querySelectorAll('[data-mk]').forEach(b => b.addEventListener('click', () => { const st = mealState(), k = b.dataset.mk, v = b.dataset.mv;
+    if (b.dataset.multi) { const a = st[k] || []; st[k] = a.includes(v) ? a.filter(x => x !== v) : a.concat(v); } else st[k] = v;
+    save(st); if (k === 'where' || k === 'meal') { show(); return; } b.setAttribute('aria-pressed', String(b.dataset.multi ? st[k].includes(v) : true));
+    if (!b.dataset.multi) app.querySelectorAll(`[data-mk="${k}"]`).forEach(x => { if (x !== b) x.setAttribute('aria-pressed', 'false'); }); refresh(); }));
+  ['where', 'when'].forEach(k => { const i = document.getElementById('m-' + k); if (i) i.addEventListener('input', () => { const st = mealState(); st[k === 'where' ? 'place' : 'when'] = i.value; save(st); refresh(); }); });
+  document.getElementById('mflip').addEventListener('click', e => { const b = e.currentTarget, st = mealState(), out = st.where === 'out', note = document.getElementById('mflipnote');
+    const pool = out ? (st.styles && st.styles.length > 1 ? st.styles : st.foods && st.foods.length > 1 ? st.foods : ['Eat out', 'Cook in']) : (st.ideas && st.ideas.length > 1 ? st.ideas : ['Eat out', 'Cook in']);
+    b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+    setTimeout(() => { const pick = pool[Math.floor(Math.random() * pool.length)]; note.textContent = 'Fate says: ' + pick + '.';
+      if (pick === 'Eat out' || pick === 'Cook in') { st.where = pick === 'Eat out' ? 'out' : 'van'; save(st); setTimeout(show, 900); return; }
+      const key = out ? (st.styles && st.styles.includes(pick) && st.styles.length > 1 ? 'styles' : 'foods') : 'ideas'; st[key] = [pick]; save(st); setTimeout(show, 900); }, 700); });
+  const copy = async (text, msg) => { const n = document.getElementById('mnote'); try { await navigator.clipboard.writeText(text); n.textContent = msg; } catch (e) { const ta = document.getElementById('mprompt'); ta.value = text; ta.focus(); ta.select(); n.textContent = 'Your browser blocked copying. The text is selected: press Ctrl+C (or Cmd+C).'; } };
+  document.getElementById('mcopy').addEventListener('click', () => copy(document.getElementById('mprompt').value, 'Copied. Paste it into ChatGPT, Claude, or any AI tool.'));
+  const gc = document.getElementById('gcopy'); if (gc) gc.addEventListener('click', () => { const L = groceries(mealState()); copy(L.length ? 'Grocery list:\n' + L.map(x => '- ' + x).join('\n') : 'Grocery list: (empty)', 'Grocery list copied.'); });
+  refresh();
+}
+function wirePlanner(p){
+  const ta = document.getElementById('prompt'), note = document.getElementById('note');
+  const wildText = () => { const w = store.get('wild.' + p.page); return w ? p.fields.wild[w === 'h' ? 0 : 1] : ''; };
+  const st = () => ({ wild: wildText(), length: store.get('length'), dates: document.getElementById('f-dates').value.trim() });
+  const refresh = () => { const s = st(); const t = promptText(p, s); ta.value = t; const q = encodeURIComponent(t);
+    document.getElementById('gpt').href = 'https://chatgpt.com/?q=' + q; document.getElementById('cld').href = 'https://claude.ai/new?q=' + q;
+    note.textContent = ''; };
+    const setWild = k => { store.set('wild.' + p.page, k); app.querySelectorAll('[data-wild]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.wild === k)));
+    document.getElementById('wildnote').textContent = k ? (k === 'h' ? 'Heads: ' : 'Tails: ') + p.fields.wild[k === 'h' ? 0 : 1] : 'No wild card on this trip.'; refresh(); };
+  app.querySelectorAll('[data-wild]').forEach(b => b.addEventListener('click', () => setWild(b.dataset.wild)));
+  app.querySelector('[data-wildflip]').addEventListener('click', e => { const b = e.currentTarget; b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+    const k = Math.random() < 0.5 ? 'h' : 't'; setTimeout(() => setWild(k), 700); });
+  ['dates'].forEach(k => document.getElementById('f-' + k).addEventListener('input', e => { store.set(k, e.target.value); refresh(); }));
+  document.getElementById('savelog').addEventListener('click', () => { logTrip(p); note.textContent = 'Saved to our road log.'; });
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(ta.value); note.textContent = 'Copied. Paste it into ChatGPT, Claude, or any AI tool.'; }
+    catch (e) { ta.focus(); ta.select(); note.textContent = 'Your browser blocked copying. The prompt is selected: press Ctrl+C (or Cmd+C) to copy it.'; }
+  });
+  refresh();
+}
+
+function show(){
+  if (!S) return;
+  const jm = /^#journal-(\d+)$/.exec(location.hash);
+  if (jm && S.pages[+jm[1]] && S.pages[+jm[1]].kind === 'ending') { const p = S.pages[+jm[1]]; app.innerHTML = views.journal(p);
+    document.getElementById('pgno').textContent = 'Trip journal'; document.title = p.name + ' journal · You Pick the Road'; wireJournal(p); window.scrollTo(0, 0); return; }
+  const m = /^#page-(\d+)$/.exec(location.hash); let n = m ? +m[1] : 1;
+  let p = S.pages[n]; if (!p) { n = 1; p = S.pages[1]; }
+  let scrollPlan = false;
+  if (p.kind === 'planner') { p = S.pages[p.ending]; scrollPlan = true; }
+  app.innerHTML = views[p.kind](p);
+  document.getElementById('pgno').textContent = 'Page ' + n;
+  document.title = (p.name || p.title || 'You Pick the Road') + ' · You Pick the Road';
+  if (p.kind === 'ending') wirePlanner(p);
+  if (p.kind === 'meal') wireMeal();
+  app.querySelectorAll('[data-redeem]').forEach(i => i.addEventListener('input', () => store.set('redeem.' + i.dataset.redeem, i.value)));
+  if (scrollPlan) document.getElementById('plan').scrollIntoView(); else window.scrollTo(0, 0);
+}
+const pushCrumb = (from, to, c) => { if (!c) return; let T = trailOf(from); T.push({ to, c }); try { sessionStorage.setItem('ypr.trail', JSON.stringify(T)); } catch (e) {} };
+const curPage = () => { const m = /^#page-(\d+)$/.exec(location.hash); return m ? +m[1] : 1; };
+function surprise(){
+  let n = S.startPage; const T = [];
+  for (let i = 0; i < 12; i++) { const p = S.pages[n]; if (p.kind === 'ending') break;
+    if (p.kind === 'opener' || p.kind === 'intro') { n = p.next; continue; }
+    const c = p.signPick ? (p.choices.find(x => x.length === store.get('length')) || p.choices[0]) : p.choices[Math.floor(Math.random() * p.choices.length)]; if (c.length) store.set('length', c.length); T.push({ to: c.next, c: short(c.record) }); n = c.next; }
+  try { sessionStorage.setItem('ypr.trail', JSON.stringify(T)); } catch (e) {}
+  location.hash = 'page-' + n;
+}
+app.addEventListener('click', e => {
+  const f = e.target.closest('[data-flip]');
+  if (f) { const [h, t] = f.dataset.flip.split(',').map(Number); const heads = Math.random() < 0.5; const to = heads ? h : t;
+    f.querySelector('.coin').textContent = heads ? 'H' : 'T'; f.classList.remove('spin'); void f.offsetWidth; f.classList.add('spin');
+    const btn = app.querySelector(`.choice[data-go="${to}"]`); f.parentNode.querySelector('.flipnote').textContent = (heads ? 'Heads' : 'Tails') + '. Turning to page ' + to + '.';
+    setTimeout(() => { pushCrumb(curPage(), to, btn && btn.dataset.crumb); location.hash = 'page-' + to; }, 900); return; }
+  const cf = e.target.closest('[data-coinflip]');
+  if (cf) { const heads = Math.random() < 0.5; cf.classList.remove('spin'); void cf.offsetWidth; cf.classList.add('spin');
+    setTimeout(() => { cf.textContent = heads ? 'H' : 'T'; document.getElementById('coinres').textContent = heads ? 'Heads.' : 'Tails.'; }, 450); return; }
+  if (e.target.closest('[data-surprise]')) { surprise(); return; }
+  const jb = e.target.closest('[data-journal]'); if (jb) { location.hash = 'journal-' + jb.dataset.journal; return; }
+  const b = e.target.closest('[data-go]');
+  if (b) { if (b.dataset.len) store.set('length', b.dataset.len); if (b.dataset.crumb) pushCrumb(curPage(), +b.dataset.go, b.dataset.crumb); location.hash = 'page-' + b.dataset.go; }
+});
+document.getElementById('back').addEventListener('click', () => { if (history.length > 1) history.back(); else location.hash = 'page-1'; });
+document.getElementById('restart').addEventListener('click', () => { sessionStorage.removeItem('ypr.trail'); location.hash = 'page-' + S.startPage; });
+window.addEventListener('hashchange', show);
+document.getElementById('meals').addEventListener('click', () => { if (S) location.hash = 'page-' + S.mealPage; });
+fetch('story.json').then(r => r.json()).then(d => { S = d; S.logPage = Object.values(d.pages).find(x => x.kind === 'log').page; show(); }).catch(() => { app.innerHTML = '<p>The book could not load. Please refresh the page.</p>'; });
+}
+</script>
+</body>
+</html>
