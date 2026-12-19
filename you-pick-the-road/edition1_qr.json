@@ -1,0 +1,1148 @@
+{
+ "edition": "First printing, December 2026 (OnPress hardcover, 484 pages)",
+ "base": "https://jleile02.github.io/you-pick-the-road/",
+ "rule": "Each address below is printed as a QR code. It must always open a page showing the same trip or tool.",
+ "addresses": {
+  "https://jleile02.github.io/you-pick-the-road/": {
+   "page": 1,
+   "kind": "cover",
+   "key": null,
+   "name": null,
+   "what": "home (bare address)"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-5": {
+   "page": 5,
+   "kind": "decision",
+   "key": null,
+   "name": "How long do we have?",
+   "what": "length choice (how-to page QR)"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-25": {
+   "page": 25,
+   "kind": "planner",
+   "key": "b190_beach_day0",
+   "name": "Cumberland Cliffs",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-27": {
+   "page": 27,
+   "kind": "planner",
+   "key": "b190_beach_day1",
+   "name": "Pontoon Day",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-29": {
+   "page": 29,
+   "kind": "planner",
+   "key": "b190_beach_day2",
+   "name": "The Lazy Lake Day",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-31": {
+   "page": 31,
+   "kind": "planner",
+   "key": "b190_beach_day3",
+   "name": "Sunset on the Sand",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-33": {
+   "page": 33,
+   "kind": "planner",
+   "key": "b190_beach_weekend0",
+   "name": "Dune Climbers",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-35": {
+   "page": 35,
+   "kind": "planner",
+   "key": "b190_beach_weekend1",
+   "name": "Big Red Weekend",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-37": {
+   "page": 37,
+   "kind": "planner",
+   "key": "b190_beach_weekend2",
+   "name": "Island Hopper",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-39": {
+   "page": 39,
+   "kind": "planner",
+   "key": "b190_beach_weekend3",
+   "name": "Coasters and Campfires",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-41": {
+   "page": 41,
+   "kind": "planner",
+   "key": "b190_beach_week0",
+   "name": "Saltwater Summer",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-43": {
+   "page": 43,
+   "kind": "planner",
+   "key": "b190_beach_week1",
+   "name": "The Quiet Gulf",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-45": {
+   "page": 45,
+   "kind": "planner",
+   "key": "b190_beach_week2",
+   "name": "Live Oak Campfires",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-47": {
+   "page": 47,
+   "kind": "planner",
+   "key": "b190_beach_week3",
+   "name": "The Boardwalk Week",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-49": {
+   "page": 49,
+   "kind": "planner",
+   "key": "b190_beach_weeks0",
+   "name": "The Whole Gulf Coast",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-51": {
+   "page": 51,
+   "kind": "planner",
+   "key": "b190_beach_weeks1",
+   "name": "Snowbirds",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-53": {
+   "page": 53,
+   "kind": "planner",
+   "key": "b190_beach_weeks2",
+   "name": "Mile Marker Zero",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-55": {
+   "page": 55,
+   "kind": "planner",
+   "key": "b190_beach_weeks3",
+   "name": "Florida All the Way Around",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-71": {
+   "page": 71,
+   "kind": "planner",
+   "key": "b190_coast_day0",
+   "name": "Brick Streets and River Light",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-73": {
+   "page": 73,
+   "kind": "planner",
+   "key": "b190_coast_day1",
+   "name": "The Little Ferry",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-75": {
+   "page": 75,
+   "kind": "planner",
+   "key": "b190_coast_day2",
+   "name": "Steamboat Afternoon",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-77": {
+   "page": 77,
+   "kind": "planner",
+   "key": "b190_coast_day3",
+   "name": "Fossils and Barges",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-79": {
+   "page": 79,
+   "kind": "planner",
+   "key": "b190_coast_weekend0",
+   "name": "The Long Pier",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-81": {
+   "page": 81,
+   "kind": "planner",
+   "key": "b190_coast_weekend1",
+   "name": "Harbor Town Weekend",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-83": {
+   "page": 83,
+   "kind": "planner",
+   "key": "b190_coast_weekend2",
+   "name": "Paddlewheel Town",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-85": {
+   "page": 85,
+   "kind": "planner",
+   "key": "b190_coast_weekend3",
+   "name": "Between the Lakes",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-87": {
+   "page": 87,
+   "kind": "planner",
+   "key": "b190_coast_week0",
+   "name": "Cherry Orchard Coast",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-89": {
+   "page": 89,
+   "kind": "planner",
+   "key": "b190_coast_week1",
+   "name": "The Straits",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-91": {
+   "page": 91,
+   "kind": "planner",
+   "key": "b190_coast_week2",
+   "name": "Lighthouse Row",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-93": {
+   "page": 93,
+   "kind": "planner",
+   "key": "b190_coast_week3",
+   "name": "Marsh Lights",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-95": {
+   "page": 95,
+   "kind": "planner",
+   "key": "b190_coast_weeks0",
+   "name": "Down East",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-97": {
+   "page": 97,
+   "kind": "planner",
+   "key": "b190_coast_weeks1",
+   "name": "Harbor Days",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-99": {
+   "page": 99,
+   "kind": "planner",
+   "key": "b190_coast_weeks2",
+   "name": "The Whale Road",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-101": {
+   "page": 101,
+   "kind": "planner",
+   "key": "b190_coast_weeks3",
+   "name": "Island Ferries",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-117": {
+   "page": 117,
+   "kind": "planner",
+   "key": "b190_woods_day0",
+   "name": "Fire Tower Color",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-119": {
+   "page": 119,
+   "kind": "planner",
+   "key": "b190_woods_day1",
+   "name": "Hemlock Canyon",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-121": {
+   "page": 121,
+   "kind": "planner",
+   "key": "b190_woods_day2",
+   "name": "Under the Hills",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-123": {
+   "page": 123,
+   "kind": "planner",
+   "key": "b190_woods_day3",
+   "name": "Forest Giants",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-125": {
+   "page": 125,
+   "kind": "planner",
+   "key": "b190_woods_weekend0",
+   "name": "The Snowbound Campsite",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-127": {
+   "page": 127,
+   "kind": "planner",
+   "key": "b190_woods_weekend1",
+   "name": "The Overlook Trail",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-129": {
+   "page": 129,
+   "kind": "planner",
+   "key": "b190_woods_weekend2",
+   "name": "Firefly Nights",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-131": {
+   "page": 131,
+   "kind": "planner",
+   "key": "b190_woods_weekend3",
+   "name": "Wildflower Falls",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-133": {
+   "page": 133,
+   "kind": "planner",
+   "key": "b190_woods_week0",
+   "name": "Amber Falls",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-135": {
+   "page": 135,
+   "kind": "planner",
+   "key": "b190_woods_week1",
+   "name": "Loon Lake",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-137": {
+   "page": 137,
+   "kind": "planner",
+   "key": "b190_woods_week2",
+   "name": "Bluffs of the Buffalo",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-139": {
+   "page": 139,
+   "kind": "planner",
+   "key": "b190_woods_week3",
+   "name": "Land of Waterfalls",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-141": {
+   "page": 141,
+   "kind": "planner",
+   "key": "b190_woods_weeks0",
+   "name": "Avenue of Giants",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-143": {
+   "page": 143,
+   "kind": "planner",
+   "key": "b190_woods_weeks1",
+   "name": "Moss and Rain",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-145": {
+   "page": 145,
+   "kind": "planner",
+   "key": "b190_woods_weeks2",
+   "name": "Paddle North",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-147": {
+   "page": 147,
+   "kind": "planner",
+   "key": "b190_woods_weeks3",
+   "name": "Moose Country",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-163": {
+   "page": 163,
+   "kind": "planner",
+   "key": "b190_mountains_day0",
+   "name": "Sky Lift to the Arch",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-165": {
+   "page": 165,
+   "kind": "planner",
+   "key": "b190_mountains_day1",
+   "name": "Arch Hunters",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-167": {
+   "page": 167,
+   "kind": "planner",
+   "key": "b190_mountains_day2",
+   "name": "Moonbow Night",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-169": {
+   "page": 169,
+   "kind": "planner",
+   "key": "b190_mountains_day3",
+   "name": "Niagara of the South",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-171": {
+   "page": 171,
+   "kind": "planner",
+   "key": "b190_mountains_weekend0",
+   "name": "Summit Day",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-173": {
+   "page": 173,
+   "kind": "planner",
+   "key": "b190_mountains_weekend1",
+   "name": "Snow Globe Weekend",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-175": {
+   "page": 175,
+   "kind": "planner",
+   "key": "b190_mountains_weekend2",
+   "name": "Under the Bridge",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-177": {
+   "page": 177,
+   "kind": "planner",
+   "key": "b190_mountains_weekend3",
+   "name": "Rapids and Overlooks",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-179": {
+   "page": 179,
+   "kind": "planner",
+   "key": "b190_mountains_week0",
+   "name": "Skyline Week",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-181": {
+   "page": 181,
+   "kind": "planner",
+   "key": "b190_mountains_week1",
+   "name": "Parkway South",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-183": {
+   "page": 183,
+   "kind": "planner",
+   "key": "b190_mountains_week2",
+   "name": "Rocks and Highlands",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-185": {
+   "page": 185,
+   "kind": "planner",
+   "key": "b190_mountains_week3",
+   "name": "Steam to the Summit",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-187": {
+   "page": 187,
+   "kind": "planner",
+   "key": "b190_mountains_weeks0",
+   "name": "Above the Trees",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-189": {
+   "page": 189,
+   "kind": "planner",
+   "key": "b190_mountains_weeks1",
+   "name": "Geysers and Grand Peaks",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-191": {
+   "page": 191,
+   "kind": "planner",
+   "key": "b190_mountains_weeks2",
+   "name": "Five Red Parks",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-193": {
+   "page": 193,
+   "kind": "planner",
+   "key": "b190_mountains_weeks3",
+   "name": "Canyon Rims",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-209": {
+   "page": 209,
+   "kind": "planner",
+   "key": "b190_city_day0",
+   "name": "Bats and Bridges",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-211": {
+   "page": 211,
+   "kind": "planner",
+   "key": "b190_city_day1",
+   "name": "The Twin Spires",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-213": {
+   "page": 213,
+   "kind": "planner",
+   "key": "b190_city_day2",
+   "name": "Morning Workouts",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-215": {
+   "page": 215,
+   "kind": "planner",
+   "key": "b190_city_day3",
+   "name": "Shaker Hill",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-217": {
+   "page": 217,
+   "kind": "planner",
+   "key": "b190_city_weekend0",
+   "name": "Gateway Weekend",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-219": {
+   "page": 219,
+   "kind": "planner",
+   "key": "b190_city_weekend1",
+   "name": "Graceland Campout",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-221": {
+   "page": 221,
+   "kind": "planner",
+   "key": "b190_city_weekend2",
+   "name": "See Seven States",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-223": {
+   "page": 223,
+   "kind": "planner",
+   "key": "b190_city_weekend3",
+   "name": "Opry Campout",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-225": {
+   "page": 225,
+   "kind": "planner",
+   "key": "b190_city_week0",
+   "name": "Monument Week",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-227": {
+   "page": 227,
+   "kind": "planner",
+   "key": "b190_city_week1",
+   "name": "Cherry Blossom Week",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-229": {
+   "page": 229,
+   "kind": "planner",
+   "key": "b190_city_week2",
+   "name": "Liberty Week",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-231": {
+   "page": 231,
+   "kind": "planner",
+   "key": "b190_city_week3",
+   "name": "Peach State Week",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-233": {
+   "page": 233,
+   "kind": "planner",
+   "key": "b190_city_weeks0",
+   "name": "Get Your Kicks",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-235": {
+   "page": 235,
+   "kind": "planner",
+   "key": "b190_city_weeks1",
+   "name": "Balloons Over the Desert",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-237": {
+   "page": 237,
+   "kind": "planner",
+   "key": "b190_city_weeks2",
+   "name": "Fog and Cable Cars",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-239": {
+   "page": 239,
+   "kind": "planner",
+   "key": "b190_city_weeks3",
+   "name": "River Walk and Rodeo",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-255": {
+   "page": 255,
+   "kind": "planner",
+   "key": "jeep_beach_day0",
+   "name": "Top Down to the Lake",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-257": {
+   "page": 257,
+   "kind": "planner",
+   "key": "jeep_beach_day1",
+   "name": "Coves and Wakes",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-259": {
+   "page": 259,
+   "kind": "planner",
+   "key": "jeep_beach_day2",
+   "name": "Forest Road Beach",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-261": {
+   "page": 261,
+   "kind": "planner",
+   "key": "jeep_beach_day3",
+   "name": "Paddle at Sundown",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-263": {
+   "page": 263,
+   "kind": "planner",
+   "key": "jeep_beach_weekend0",
+   "name": "Sunset Coast Inn",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-265": {
+   "page": 265,
+   "kind": "planner",
+   "key": "jeep_beach_weekend1",
+   "name": "Dune Ride Weekend",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-267": {
+   "page": 267,
+   "kind": "planner",
+   "key": "jeep_beach_weekend2",
+   "name": "Jeep on the Ferry",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-269": {
+   "page": 269,
+   "kind": "planner",
+   "key": "jeep_beach_weekend3",
+   "name": "Lighthouse Cottage",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-271": {
+   "page": 271,
+   "kind": "planner",
+   "key": "jeep_beach_week0",
+   "name": "Wild Horses of Corolla",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-273": {
+   "page": 273,
+   "kind": "planner",
+   "key": "jeep_beach_week1",
+   "name": "Hatteras by Jeep",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-275": {
+   "page": 275,
+   "kind": "planner",
+   "key": "jeep_beach_week2",
+   "name": "Pastel Summer",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-277": {
+   "page": 277,
+   "kind": "planner",
+   "key": "jeep_beach_week3",
+   "name": "Treasure Hunter's Shore",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-279": {
+   "page": 279,
+   "kind": "planner",
+   "key": "jeep_beach_weeks0",
+   "name": "Island Hopper South",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-281": {
+   "page": 281,
+   "kind": "planner",
+   "key": "jeep_beach_weeks1",
+   "name": "Tires in the Sand",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-283": {
+   "page": 283,
+   "kind": "planner",
+   "key": "jeep_beach_weeks2",
+   "name": "Surf Towns West",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-285": {
+   "page": 285,
+   "kind": "planner",
+   "key": "jeep_beach_weeks3",
+   "name": "Big Sur by Jeep",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-301": {
+   "page": 301,
+   "kind": "planner",
+   "key": "jeep_coast_day0",
+   "name": "River Road Ramble",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-303": {
+   "page": 303,
+   "kind": "planner",
+   "key": "jeep_coast_day1",
+   "name": "Madison Top-Down",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-305": {
+   "page": 305,
+   "kind": "planner",
+   "key": "jeep_coast_day2",
+   "name": "Bridges of the Queen City",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-307": {
+   "page": 307,
+   "kind": "planner",
+   "key": "jeep_coast_day3",
+   "name": "Sunset Riverboat",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-309": {
+   "page": 309,
+   "kind": "planner",
+   "key": "jeep_coast_weekend0",
+   "name": "Lighthouse Hop",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-311": {
+   "page": 311,
+   "kind": "planner",
+   "key": "jeep_coast_weekend1",
+   "name": "Harbor Inn",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-313": {
+   "page": 313,
+   "kind": "planner",
+   "key": "jeep_coast_weekend2",
+   "name": "River Bluffs and Eagles",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-315": {
+   "page": 315,
+   "kind": "planner",
+   "key": "jeep_coast_weekend3",
+   "name": "Trails Between the Lakes",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-317": {
+   "page": 317,
+   "kind": "planner",
+   "key": "jeep_coast_week0",
+   "name": "Island With No Cars",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-319": {
+   "page": 319,
+   "kind": "planner",
+   "key": "jeep_coast_week1",
+   "name": "Shipwreck Coast",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-321": {
+   "page": 321,
+   "kind": "planner",
+   "key": "jeep_coast_week2",
+   "name": "Porch Swing Spring",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-323": {
+   "page": 323,
+   "kind": "planner",
+   "key": "jeep_coast_week3",
+   "name": "Island Spokes",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-325": {
+   "page": 325,
+   "kind": "planner",
+   "key": "jeep_coast_weeks0",
+   "name": "Lighthouses and Leaf Peeping",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-327": {
+   "page": 327,
+   "kind": "planner",
+   "key": "jeep_coast_weeks1",
+   "name": "Old Port Winter",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-329": {
+   "page": 329,
+   "kind": "planner",
+   "key": "jeep_coast_weeks2",
+   "name": "Split Rock North",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-331": {
+   "page": 331,
+   "kind": "planner",
+   "key": "jeep_coast_weeks3",
+   "name": "Redwood Coast",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-347": {
+   "page": 347,
+   "kind": "planner",
+   "key": "jeep_woods_day0",
+   "name": "Gravel and Pines",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-349": {
+   "page": 349,
+   "kind": "planner",
+   "key": "jeep_woods_day1",
+   "name": "Covered Bridge Ramble",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-351": {
+   "page": 351,
+   "kind": "planner",
+   "key": "jeep_woods_day2",
+   "name": "Ladder Canyons",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-353": {
+   "page": 353,
+   "kind": "planner",
+   "key": "jeep_woods_day3",
+   "name": "Sugar Creek Paddle",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-355": {
+   "page": 355,
+   "kind": "planner",
+   "key": "jeep_woods_weekend0",
+   "name": "The Snowbound Cabin",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-357": {
+   "page": 357,
+   "kind": "planner",
+   "key": "jeep_woods_weekend1",
+   "name": "Harvest in the Hollow",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-359": {
+   "page": 359,
+   "kind": "planner",
+   "key": "jeep_woods_weekend2",
+   "name": "Critters at Dawn",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-361": {
+   "page": 361,
+   "kind": "planner",
+   "key": "jeep_woods_weekend3",
+   "name": "Small Town Treasures",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-363": {
+   "page": 363,
+   "kind": "planner",
+   "key": "jeep_woods_week0",
+   "name": "Trail Rated",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-365": {
+   "page": 365,
+   "kind": "planner",
+   "key": "jeep_woods_week1",
+   "name": "Ozark Backroads",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-367": {
+   "page": 367,
+   "kind": "planner",
+   "key": "jeep_woods_week2",
+   "name": "Lake Cabin Week",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-369": {
+   "page": 369,
+   "kind": "planner",
+   "key": "jeep_woods_week3",
+   "name": "Tracks in the Snow",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-371": {
+   "page": 371,
+   "kind": "planner",
+   "key": "jeep_woods_weeks0",
+   "name": "Black Hills Backroads",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-373": {
+   "page": 373,
+   "kind": "planner",
+   "key": "jeep_woods_weeks1",
+   "name": "Lost Coast Redwoods",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-375": {
+   "page": 375,
+   "kind": "planner",
+   "key": "jeep_woods_weeks2",
+   "name": "The Appalachian Spine",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-377": {
+   "page": 377,
+   "kind": "planner",
+   "key": "jeep_woods_weeks3",
+   "name": "Cascade Cabins",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-393": {
+   "page": 393,
+   "kind": "planner",
+   "key": "jeep_mountains_day0",
+   "name": "Tunnel and Gorge",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-395": {
+   "page": 395,
+   "kind": "planner",
+   "key": "jeep_mountains_day1",
+   "name": "Zip Over the Gorge",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-397": {
+   "page": 397,
+   "kind": "planner",
+   "key": "jeep_mountains_day2",
+   "name": "Moonbow Run",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-399": {
+   "page": 399,
+   "kind": "planner",
+   "key": "jeep_mountains_day3",
+   "name": "Hidden Falls Backroads",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-401": {
+   "page": 401,
+   "kind": "planner",
+   "key": "jeep_mountains_weekend0",
+   "name": "The Color Drive",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-403": {
+   "page": 403,
+   "kind": "planner",
+   "key": "jeep_mountains_weekend1",
+   "name": "The Mountain Market",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-405": {
+   "page": 405,
+   "kind": "planner",
+   "key": "jeep_mountains_weekend2",
+   "name": "Hot Springs and Cold Air",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-407": {
+   "page": 407,
+   "kind": "planner",
+   "key": "jeep_mountains_weekend3",
+   "name": "The Easy Altitude",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-409": {
+   "page": 409,
+   "kind": "planner",
+   "key": "jeep_mountains_week0",
+   "name": "Trails of Gold",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-411": {
+   "page": 411,
+   "kind": "planner",
+   "key": "jeep_mountains_week1",
+   "name": "Ridge to Ridge",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-413": {
+   "page": 413,
+   "kind": "planner",
+   "key": "jeep_mountains_week2",
+   "name": "Spring Falls",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-415": {
+   "page": 415,
+   "kind": "planner",
+   "key": "jeep_mountains_week3",
+   "name": "Mountain Wild",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-417": {
+   "page": 417,
+   "kind": "planner",
+   "key": "jeep_mountains_weeks0",
+   "name": "Slickrock",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-419": {
+   "page": 419,
+   "kind": "planner",
+   "key": "jeep_mountains_weeks1",
+   "name": "Monument Roads",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-421": {
+   "page": 421,
+   "kind": "planner",
+   "key": "jeep_mountains_weeks2",
+   "name": "Switzerland of America",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-423": {
+   "page": 423,
+   "kind": "planner",
+   "key": "jeep_mountains_weeks3",
+   "name": "Highways to the Sun",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-439": {
+   "page": 439,
+   "kind": "planner",
+   "key": "jeep_city_day0",
+   "name": "Market Morning",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-441": {
+   "page": 441,
+   "kind": "planner",
+   "key": "jeep_city_day1",
+   "name": "Zoo and Glasshouse",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-443": {
+   "page": 443,
+   "kind": "planner",
+   "key": "jeep_city_day2",
+   "name": "Opry Night",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-445": {
+   "page": 445,
+   "kind": "planner",
+   "key": "jeep_city_day3",
+   "name": "Hall of Fame Day",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-447": {
+   "page": 447,
+   "kind": "planner",
+   "key": "jeep_city_weekend0",
+   "name": "City of Lights",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-449": {
+   "page": 449,
+   "kind": "planner",
+   "key": "jeep_city_weekend1",
+   "name": "Museums and Slices",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-451": {
+   "page": 451,
+   "kind": "planner",
+   "key": "jeep_city_weekend2",
+   "name": "Inclines and Bridges",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-453": {
+   "page": 453,
+   "kind": "planner",
+   "key": "jeep_city_weekend3",
+   "name": "Motor City Weekend",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-455": {
+   "page": 455,
+   "kind": "planner",
+   "key": "jeep_city_week0",
+   "name": "Seventh Inning Stretch",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-457": {
+   "page": 457,
+   "kind": "planner",
+   "key": "jeep_city_week1",
+   "name": "Pages and Racks",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-459": {
+   "page": 459,
+   "kind": "planner",
+   "key": "jeep_city_week2",
+   "name": "Big City Wild",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-461": {
+   "page": 461,
+   "kind": "planner",
+   "key": "jeep_city_week3",
+   "name": "Streetcar Week",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-463": {
+   "page": 463,
+   "kind": "planner",
+   "key": "jeep_city_weeks0",
+   "name": "The Big Four",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-465": {
+   "page": 465,
+   "kind": "planner",
+   "key": "jeep_city_weeks1",
+   "name": "Small City Charm",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-467": {
+   "page": 467,
+   "kind": "planner",
+   "key": "jeep_city_weeks2",
+   "name": "Adobe and Chiles",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-469": {
+   "page": 469,
+   "kind": "planner",
+   "key": "jeep_city_weeks3",
+   "name": "Coast to Coast",
+   "what": "planner"
+  },
+  "https://jleile02.github.io/you-pick-the-road/#page-470": {
+   "page": 470,
+   "kind": "meal",
+   "key": null,
+   "name": null,
+   "what": "meal picker"
+  }
+ }
+}
